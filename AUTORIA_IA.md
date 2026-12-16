@@ -11,3 +11,7 @@
 ## Troca de responsável — 2026-12-15 (Fase 2)
 - **Agente:** Claude Code (executor único e sequencial, sem subagentes paralelos), modelo `auto/coding:free` via OmniRoute.
 - **Escopo executado:** Fase 2 — Frontend `React` + `Vite` + `TypeScript` em `frontend/` (Dashboard Shell, Kanban, i18n Dia 0 com 20 idiomas, Demo seed/clear, Dockerfile+nginx).
+
+## Troca de responsável — 2026-12-15 (Fase 3)
+- **Agente:** Claude Code (executor único e sequencial, sem subagentes paralelos), modelo `auto/coding:free` via OmniRoute.
+- **Escopo executado:** Fase 3 — Docker Compose local + `.env.example`, Terraform Multi-Cloud (`infra/azure` Container Apps, `infra/aws` ECS Fargate, `infra/gcp` Cloud Run, todos com `enable_managed_db`) + `infra/README.md`, stack VPS `crm` (`deploy/stack-vps.yaml`, `release-vps.sh`) e CI/CD (`.github/workflows/ci.yml`, `deploy-vps.yml`); smoke local completo verde, sem apply real nas nuvens nem deploy na VPS (pendente de DNS/secret/usuário).

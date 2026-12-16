@@ -1,0 +1,98 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: "${CRM_POSTGRES_PASSWORD:-crm_dev_password}"
+      POSTGRES_DB: crm
+    volumes:
+      - crm_pgdata:/var/lib/postgresql/data
+    networks:
+      - maldonadopronet
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+      update_config:
+        order: stop-first
+        failure_action: rollback
+        monitor: 20s
+
+  backend:
+    image: ${CRM_BACKEND_IMAGE:-crm-backend:latest}
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:8080"
+      ENABLE_SWAGGER: "true"
+      ConnectionStrings__DefaultConnection: "${CRM_DB_CONN:-Host=postgres;Port=5432;Database=crm;Username=crm;Password=${CRM_POSTGRES_PASSWORD:-crm_dev_password}}"
+      Jwt__Secret: "${CRM_JWT_SECRET}"
+      Jwt__Issuer: "CrmAPI"
+      Jwt__Audience: "CrmClient"
+      CORS_ALLOWED_ORIGINS: "https://crm.maldonadopro.com"
+    networks:
+      - maldonadopronet
+    depends_on:
+      - postgres
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+      update_config:
+        order: stop-first
+        failure_action: rollback
+        monitor: 20s
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=maldonadopronet"
+        - "traefik.http.routers.crm_api.rule=Host(`crm.maldonadopro.com`) && (PathPrefix(`/api`) || PathPrefix(`/health`) || PathPrefix(`/swagger`))"
+        - "traefik.http.routers.crm_api.entrypoints=websecure"
+        - "traefik.http.routers.crm_api.tls.certresolver=letsencryptresolver"
+        - "traefik.http.routers.crm_api.service=crm_api"
+        - "traefik.http.routers.crm_api.priority=200"
+        - "traefik.http.services.crm_api.loadbalancer.server.port=8080"
+
+  frontend:
+    image: ${CRM_FRONTEND_IMAGE:-crm-frontend:latest}
+    networks:
+      - maldonadopronet
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+      update_config:
+        order: stop-first
+        failure_action: rollback
+        monitor: 20s
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=maldonadopronet"
+        - "traefik.http.routers.crm_web.rule=Host(`crm.maldonadopro.com`)"
+        - "traefik.http.routers.crm_web.entrypoints=websecure"
+        - "traefik.http.routers.crm_web.tls.certresolver=letsencryptresolver"
+        - "traefik.http.routers.crm_web.service=crm_web"
+        - "traefik.http.routers.crm_web.priority=100"
+        - "traefik.http.services.crm_web.loadbalancer.server.port=80"
+
+networks:
+  maldonadopronet:
+    external: true
+
+volumes:
+  crm_pgdata:
