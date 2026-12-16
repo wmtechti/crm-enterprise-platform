@@ -163,6 +163,122 @@ public class DemoController : ControllerBase
         return Ok(new DemoSeedResponse(companies.Count, contacts.Count, deals.Count, activities.Count, summary));
     }
 
+    [HttpPost("load")]
+    [ProducesResponseType(typeof(DemoSeedResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<DemoSeedResponse>> Load([FromQuery] int perStatus = 5)
+    {
+        var userId = GetCurrentUserId();
+        if (userId == Guid.Empty)
+            return Unauthorized();
+
+        var countPerStatus = Math.Clamp(perStatus, 1, 50);
+        var now = DateTime.UtcNow;
+
+        var segments = new[] { "Tecnologia", "Varejo", "Saúde", "Construção", "Agronegócio" };
+        var companies = new List<Company>();
+        for (var i = 1; i <= countPerStatus; i++)
+        {
+            var seg = segments[(i - 1) % segments.Length];
+            var company = new Company
+            {
+                Name = $"Empresa Carga {i:00} ({seg})",
+                Segment = seg,
+                Website = $"https://carga{i:00}.example.com",
+                Phone = $"+55 11 4100-{1000 + i:0000}",
+                CreatedAt = now.AddDays(-30 + i)
+            };
+            companies.Add(company);
+            _context.Companies.Add(company);
+        }
+        await _context.SaveChangesAsync();
+
+        var roles = new[] { "CTO", "Diretor Comercial", "Gerente de TI", "Head de Operações", "Comprador Sênior" };
+        var sources = new[] { "Indicação", "Website", "LinkedIn", "Evento", "WhatsApp" };
+        var contacts = new List<Contact>();
+        for (var i = 1; i <= countPerStatus * 2; i++)
+        {
+            var company = companies[(i - 1) % companies.Count];
+            var contact = new Contact
+            {
+                Name = $"Contato Carga {i:00}",
+                Email = $"contato.carga{i:00}@example.com",
+                Phone = $"+55 11 92000-{2000 + i:0000}",
+                Role = roles[(i - 1) % roles.Length],
+                CompanyId = company.Id,
+                Source = sources[(i - 1) % sources.Length],
+                CreatedAt = now.AddDays(-25 + (i % 20))
+            };
+            contacts.Add(contact);
+            _context.Contacts.Add(contact);
+        }
+        await _context.SaveChangesAsync();
+
+        var stages = Enum.GetValues<DealStage>();
+        var deals = new List<Deal>();
+        foreach (var stage in stages)
+        {
+            for (var i = 1; i <= countPerStatus; i++)
+            {
+                var idx = deals.Count;
+                var company = companies[idx % companies.Count];
+                var contact = contacts[idx % contacts.Count];
+                var createdAt = now.AddDays(-45 + (idx % 40));
+                var deal = new Deal
+                {
+                    Title = $"[{stage}] Oportunidade Carga {i:00} - {company.Segment}",
+                    Value = 25000m + (i * 15000m) + ((int)stage * 10000m),
+                    Stage = stage,
+                    Probability = DealService.DefaultProbability(stage),
+                    CompanyId = company.Id,
+                    ContactId = contact.Id,
+                    OwnerId = userId,
+                    CreatedAt = createdAt,
+                    UpdatedAt = createdAt.AddDays(1)
+                };
+                deals.Add(deal);
+                _context.Deals.Add(deal);
+            }
+        }
+        await _context.SaveChangesAsync();
+
+        var activityTypes = Enum.GetValues<ActivityType>();
+        var activities = new List<Activity>();
+        foreach (var actType in activityTypes)
+        {
+            for (var i = 1; i <= countPerStatus; i++)
+            {
+                var idx = activities.Count;
+                var deal = deals[idx % deals.Count];
+                var contact = contacts[idx % contacts.Count];
+                activities.Add(new Activity
+                {
+                    Type = actType,
+                    Subject = $"[{actType}] Atividade Carga {i:00} - {deal.Stage}",
+                    Notes = $"Registro automático de carga #{i} para {actType}.",
+                    DueDate = now.AddDays((i % 2 == 0) ? i : -i),
+                    Completed = i % 2 == 0,
+                    DealId = deal.Id,
+                    ContactId = contact.Id,
+                    CreatedAt = now.AddDays(-10 + i)
+                });
+            }
+        }
+        _context.Activities.AddRange(activities);
+        await _context.SaveChangesAsync();
+
+        var summary = new DemoByStageSummary(
+            Lead: deals.Count(d => d.Stage == DealStage.Lead),
+            Qualification: deals.Count(d => d.Stage == DealStage.Qualification),
+            Proposal: deals.Count(d => d.Stage == DealStage.Proposal),
+            Negotiation: deals.Count(d => d.Stage == DealStage.Negotiation),
+            Won: deals.Count(d => d.Stage == DealStage.Won),
+            Lost: deals.Count(d => d.Stage == DealStage.Lost)
+        );
+
+        return Ok(new DemoSeedResponse(companies.Count, contacts.Count, deals.Count, activities.Count, summary));
+    }
+
     [HttpPost("clear")]
     [ProducesResponseType(typeof(DemoClearResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]

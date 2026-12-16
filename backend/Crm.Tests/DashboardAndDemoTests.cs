@@ -194,4 +194,26 @@ public class DemoControllerTests
         summary.PipelineValue.Should().BeGreaterThan(0);
         summary.WonValue.Should().BeGreaterThan(0);
     }
+
+    [Fact]
+    public async Task Load_ShouldCreateFiveRecordsPerStatus()
+    {
+        using var context = TestHelpers.CreateContext();
+        var controller = CreateController(context, TestHelpers.AdminId);
+
+        var result = await controller.Load();
+        var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+        var response = ok.Value.Should().BeOfType<DemoSeedResponse>().Subject;
+
+        response.CreatedCompanies.Should().Be(5);
+        response.CreatedContacts.Should().Be(10);
+        response.CreatedDeals.Should().Be(30);
+        response.CreatedActivities.Should().Be(25);
+        response.ByStage.Lead.Should().Be(5);
+        response.ByStage.Qualification.Should().Be(5);
+        response.ByStage.Proposal.Should().Be(5);
+        response.ByStage.Negotiation.Should().Be(5);
+        response.ByStage.Won.Should().Be(5);
+        response.ByStage.Lost.Should().Be(5);
+    }
 }
