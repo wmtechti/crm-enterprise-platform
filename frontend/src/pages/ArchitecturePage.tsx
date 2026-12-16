@@ -127,6 +127,75 @@ export default function ArchitecturePage() {
     },
   ];
 
+  const costTitle = isPt
+    ? 'Painel de Custo / Benefício & FinOps'
+    : lang.startsWith('es')
+      ? 'Panel de Costo / Beneficio y FinOps'
+      : 'Cost / Benefit & FinOps Panel';
+  const costSub = isPt
+    ? 'Comparativo de custo estimado mensal por cenário e retorno técnico/financeiro da arquitetura Multi-Cloud.'
+    : lang.startsWith('es')
+      ? 'Comparativa de costo mensual estimado por escenario y retorno técnico/financiero.'
+      : 'Estimated monthly cost comparison per scenario and technical/financial ROI.';
+
+  const costScenarios = [
+    {
+      scenario: isPt ? 'Demo / Portfólio (VPS Swarm)' : 'Demo / Portfolio (VPS Swarm)',
+      flag: 'Container DB',
+      compute: 'Docker Swarm + Traefik',
+      database: 'PostgreSQL 16 (container)',
+      cost: isPt ? '~$0 extra / mês' : '~$0 extra / mo',
+      bestFor: isPt ? 'Demos ao vivo, entrevistas e validação funcional' : 'Live demos, interviews and functional QA',
+    },
+    {
+      scenario: isPt ? 'Cloud Econômico (Dev / Homolog)' : 'Cost-Optimized Cloud (Dev / Staging)',
+      flag: 'enable_managed_db = false',
+      compute: 'Container Apps / Fargate / Cloud Run',
+      database: isPt ? 'PostgreSQL em container' : 'Containerized PostgreSQL',
+      cost: isPt ? '~$15 – $30 / mês' : '~$15 – $30 / mo',
+      bestFor: isPt ? 'Ambientes de teste com escala sob demanda (scale-to-zero)' : 'Test environments with scale-to-zero',
+    },
+    {
+      scenario: isPt ? 'Cloud Produção (Enterprise)' : 'Production Cloud (Enterprise)',
+      flag: 'enable_managed_db = true',
+      compute: isPt ? 'Compute gerenciado + Autoscaling' : 'Managed compute + Autoscaling',
+      database: 'Flexible Server / RDS / Cloud SQL',
+      cost: isPt ? '~$65 – $120 / mês' : '~$65 – $120 / mo',
+      bestFor: isPt ? 'Produção com backups automáticos, SSL e alta disponibilidade' : 'Production with automated backups, SSL and HA',
+    },
+  ];
+
+  const roiCards = [
+    {
+      title: 'Zero Vendor Lock-in',
+      value: isPt ? '3 Nuvens + VPS' : '3 Clouds + VPS',
+      desc: isPt
+        ? 'Mesma imagem Docker e mesma API .NET 8 rodando em Azure, AWS, GCP ou Swarm sem reescrever código.'
+        : 'Same Docker image and .NET 8 API running on Azure, AWS, GCP or Swarm without code rewrites.',
+    },
+    {
+      title: isPt ? 'Economia FinOps em Demo/Dev' : 'FinOps Savings in Demo/Dev',
+      value: isPt ? 'até 80%' : 'up to 80%',
+      desc: isPt
+        ? 'Alternando enable_managed_db=false, elimina-se o custo fixo de banco gerenciado fora de produção.'
+        : 'Setting enable_managed_db=false removes fixed managed DB cost outside production.',
+    },
+    {
+      title: isPt ? 'Velocidade de Entrega (AI-SDD)' : 'Delivery Speed (AI-SDD)',
+      value: isPt ? 'Fases curtas' : 'Short phases',
+      desc: isPt
+        ? 'Especificação por fases + validação automática (27 xUnit, Vite, Terraform) reduzem semanas para horas.'
+        : 'Phased specs + automated gates (27 xUnit, Vite, Terraform) compress weeks into hours.',
+    },
+    {
+      title: isPt ? 'Segurança por Padrão' : 'Security by Default',
+      value: isPt ? 'Zero segredos' : 'Zero secrets',
+      desc: isPt
+        ? 'Credenciais isoladas em Key Vault / Secrets Manager / Secret Manager + autenticação JWT Bearer.'
+        : 'Credentials isolated in Key Vault / Secrets Manager / Secret Manager + JWT Bearer auth.',
+    },
+  ];
+
   const aiPillars = [
     {
       title: isPt ? '1. Arquitetura Orientada a Especificação (AI-SDD)' : '1. Spec-Driven AI Engineering',
@@ -309,6 +378,56 @@ export default function ArchitecturePage() {
         </div>
         <div className="arch-finops-banner">
           <strong>FinOps:</strong> {c.finopsNote}
+        </div>
+      </section>
+
+      {/* Painel de Custo / Benefício & FinOps */}
+      <section className="arch-section">
+        <h2 className="section-heading">{costTitle}</h2>
+        <p className="section-sub">{costSub}</p>
+        <div className="arch-grid-4">
+          {roiCards.map((rc) => (
+            <article key={rc.title} className="ws-card">
+              <div className="ws-card-stripe stat-stripe-accent" />
+              <div className="ws-card-body">
+                <div className="stat-label">{rc.title}</div>
+                <div className="arch-roi-val">{rc.value}</div>
+                <p className="arch-desc">{rc.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="table-wrap">
+          <table className="tickets-table">
+            <thead>
+              <tr>
+                <th>{isPt ? 'Cenário' : 'Scenario'}</th>
+                <th>{isPt ? 'Flag FinOps' : 'FinOps Flag'}</th>
+                <th>Compute</th>
+                <th>{isPt ? 'Banco de Dados' : 'Database'}</th>
+                <th>{isPt ? 'Custo Estimado' : 'Estimated Cost'}</th>
+                <th>{isPt ? 'Indicação' : 'Best For'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {costScenarios.map((cs) => (
+                <tr key={cs.scenario}>
+                  <td>
+                    <strong>{cs.scenario}</strong>
+                  </td>
+                  <td>
+                    <code>{cs.flag}</code>
+                  </td>
+                  <td>{cs.compute}</td>
+                  <td>{cs.database}</td>
+                  <td>
+                    <strong style={{ color: '#3fb950' }}>{cs.cost}</strong>
+                  </td>
+                  <td>{cs.bestFor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
