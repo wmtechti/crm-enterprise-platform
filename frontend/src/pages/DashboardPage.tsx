@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { API_BASE, clearDemo, fetchDashboardSummary, getApiErrorMessage, seedDemo } from '../services/api';
+import { API_BASE, fetchDashboardSummary, getApiErrorMessage } from '../services/api';
 import type { DashboardSummary } from '../types/api';
 import { DEAL_STAGES_ORDER } from '../types/api';
 import { formatCurrency, StageBadge } from '../components/badges';
@@ -14,19 +14,6 @@ export default function DashboardPage() {
   const { t, lang } = useI18n();
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [seeding, setSeeding] = useState(false);
-  const [clearing, setClearing] = useState(false);
-
-  const reload = useCallback(async () => {
-    try {
-      const fresh = await fetchDashboardSummary();
-      setSummary(fresh);
-      setError(null);
-    } catch (err) {
-      setError(getApiErrorMessage(err, t('dashboard.loadError')));
-    }
-  }, [t]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -46,54 +33,6 @@ export default function DashboardPage() {
       cancelled = true;
     };
   }, [isAuthenticated, t]);
-
-  const handleSeed = async () => {
-    if (!window.confirm(t('dashboard.seedConfirm'))) return;
-    setSeeding(true);
-    setError(null);
-    setNotice(null);
-    try {
-      const res = await seedDemo();
-      setNotice(
-        t('dashboard.seedDone', {
-          companies: res.createdCompanies,
-          contacts: res.createdContacts,
-          deals: res.createdDeals,
-          activities: res.createdActivities,
-        }),
-      );
-      await reload();
-    } catch (err) {
-      setError(getApiErrorMessage(err, t('dashboard.loadError')));
-    } finally {
-      setSeeding(false);
-    }
-  };
-
-  const handleClear = async () => {
-    if (!window.confirm(t('dashboard.clearConfirm'))) return;
-    setClearing(true);
-    setError(null);
-    setNotice(null);
-    try {
-      const res = await clearDemo();
-      setNotice(
-        t('dashboard.clearDone', {
-          companies: res.clearedCompanies,
-          contacts: res.clearedContacts,
-          deals: res.clearedDeals,
-          activities: res.clearedActivities,
-        }),
-      );
-      await reload();
-    } catch (err) {
-      setError(getApiErrorMessage(err, t('dashboard.loadError')));
-    } finally {
-      setClearing(false);
-    }
-  };
-
-  const busy = seeding || clearing;
 
   const statCards = summary
     ? [
@@ -141,21 +80,6 @@ export default function DashboardPage() {
             {t('dashboard.subtitle')} <code>{API_BASE || 'same-origin'}</code> · {CLOUD_PLATFORM.badge}
           </p>
         </div>
-        {isAuthenticated && (
-          <div className="page-actions">
-            <button type="button" className="btn btn-primary" onClick={handleSeed} disabled={busy}>
-              {seeding ? t('dashboard.seeding') : t('dashboard.seed')}
-            </button>
-            <button
-              type="button"
-              className="btn btn-danger-outline"
-              onClick={handleClear}
-              disabled={busy}
-            >
-              {clearing ? t('dashboard.clearing') : t('dashboard.clear')}
-            </button>
-          </div>
-        )}
       </div>
 
       {!isAuthenticated ? (
@@ -195,11 +119,6 @@ export default function DashboardPage() {
           {error && (
             <p className="alert alert-error" role="alert">
               {error} — se acabou de subir o ambiente, aguarde alguns segundos e recarregue a página.
-            </p>
-          )}
-          {notice && (
-            <p className="alert alert-success" role="status">
-              {notice}
             </p>
           )}
 
