@@ -6,6 +6,7 @@ import DashboardPage from './pages/DashboardPage';
 import PipelinePage from './pages/PipelinePage';
 import CompaniesContactsPage from './pages/CompaniesContactsPage';
 import ActivitiesPage from './pages/ActivitiesPage';
+import ArchitecturePage from './pages/ArchitecturePage';
 import LoginPage from './pages/LoginPage';
 import { useAuth } from './context/AuthContext';
 import { useI18n } from './i18n/I18nContext';
@@ -33,6 +34,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/architecture" element={<ArchitecturePage />} />
             <Route
               path="/pipeline"
               element={

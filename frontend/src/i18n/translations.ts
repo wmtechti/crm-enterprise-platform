@@ -9,7 +9,7 @@ import type { DealStageValue, ActivityTypeValue } from '../types/api';
 
 export type TranslationKey =
   | 'nav.dashboard' | 'nav.pipeline' | 'nav.companiesContacts' | 'nav.activities'
-  | 'nav.swagger' | 'nav.reference' | 'nav.navigation' | 'nav.views' | 'common.signIn'
+  | 'nav.swagger' | 'nav.architecture' | 'nav.reference' | 'nav.navigation' | 'nav.views' | 'common.signIn'
   | 'common.signOut' | 'common.loading' | 'common.search' | 'common.searchPlaceholder'
   | 'common.create' | 'common.cancel' | 'common.save' | 'common.delete' | 'common.back'
   | 'common.advance' | 'common.backStage' | 'common.currency'
@@ -48,7 +48,7 @@ export type TranslationKey =
 
 const ptBR: Record<TranslationKey, string> = {
   'nav.dashboard': 'Painel', 'nav.pipeline': 'Pipeline', 'nav.companiesContacts': 'Empresas & Contatos',
-  'nav.activities': 'Atividades', 'nav.swagger': 'Swagger API', 'nav.reference': 'Referência',
+  'nav.activities': 'Atividades', 'nav.swagger': 'Swagger API', 'nav.architecture': 'Arquitetura & Bastidores', 'nav.reference': 'Referência',
   'nav.navigation': 'Navegação', 'nav.views': 'Visões', 'common.signIn': 'Entrar', 'common.signOut': 'Sair',
   'common.loading': 'Carregando…', 'common.search': 'Buscar', 'common.searchPlaceholder': 'Buscar…',
   'common.create': 'Criar', 'common.cancel': 'Cancelar', 'common.save': 'Salvar', 'common.delete': 'Excluir',
@@ -112,7 +112,7 @@ const ptBR: Record<TranslationKey, string> = {
 
 const en: Record<TranslationKey, string> = {
   'nav.dashboard': 'Dashboard', 'nav.pipeline': 'Pipeline', 'nav.companiesContacts': 'Companies & Contacts',
-  'nav.activities': 'Activities', 'nav.swagger': 'Swagger API', 'nav.reference': 'Reference',
+  'nav.activities': 'Activities', 'nav.swagger': 'Swagger API', 'nav.architecture': 'Architecture & Tech', 'nav.reference': 'Reference',
   'nav.navigation': 'Navigation', 'nav.views': 'Views', 'common.signIn': 'Sign in', 'common.signOut': 'Sign out',
   'common.loading': 'Loading…', 'common.search': 'Search', 'common.searchPlaceholder': 'Search…',
   'common.create': 'Create', 'common.cancel': 'Cancel', 'common.save': 'Save', 'common.delete': 'Delete',
@@ -176,7 +176,7 @@ const en: Record<TranslationKey, string> = {
 
 const es: Record<TranslationKey, string> = {
   'nav.dashboard': 'Panel', 'nav.pipeline': 'Pipeline', 'nav.companiesContacts': 'Empresas y Contactos',
-  'nav.activities': 'Actividades', 'nav.swagger': 'Swagger API', 'nav.reference': 'Referencia',
+  'nav.activities': 'Actividades', 'nav.swagger': 'Swagger API', 'nav.architecture': 'Arquitectura y Tech', 'nav.reference': 'Referencia',
   'nav.navigation': 'Navegación', 'nav.views': 'Vistas', 'common.signIn': 'Iniciar sesión', 'common.signOut': 'Salir',
   'common.loading': 'Cargando…', 'common.search': 'Buscar', 'common.searchPlaceholder': 'Buscar…',
   'common.create': 'Crear', 'common.cancel': 'Cancelar', 'common.save': 'Guardar', 'common.delete': 'Eliminar',

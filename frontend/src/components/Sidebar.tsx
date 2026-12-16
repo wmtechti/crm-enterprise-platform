@@ -47,6 +47,10 @@ export default function Sidebar() {
       ))}
 
       <div className="sidebar-label">{t('nav.reference')}</div>
+      <Link to="/architecture" className={isActive('/architecture') ? 'nav-item active' : 'nav-item'}>
+        {t('nav.architecture')}
+        <span className="nav-badge">Cloud</span>
+      </Link>
       <a
         href={`${API_BASE}/swagger`}
         target="_blank"
