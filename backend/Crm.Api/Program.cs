@@ -54,12 +54,10 @@ builder.Services.AddSwaggerGen(c =>
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
-        Description = "Informe apenas o token JWT obtido em /api/Auth/login (o prefixo Bearer é adicionado automaticamente).",
+        Description = "Informe: Bearer {seu_token_jwt} (obtido em /api/Auth/login)",
         Name = "Authorization",
         In = ParameterLocation.Header,
-        Type = SecuritySchemeType.Http,
-        Scheme = "bearer",
-        BearerFormat = "JWT"
+        Type = SecuritySchemeType.ApiKey
     });
 
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
