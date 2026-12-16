@@ -1,9 +1,7 @@
 /**
- * Dicionários do i18n Dia 0. Completo em pt-BR (default), es e en;
- * os demais 17 idiomas caem no fallback (pt-BR) até tradução dedicada —
- * o seletor os expõe desde o Dia 0, conforme `i18n-kit-hub/INTEGRATION.md`
- * (JS resolve "qual idioma está ativo"; as strings traduzidas são do produto).
- * Interpolação com `{{param}}`, compatível com o formato do kit.
+ * Dicionários multilíngues do CRM. Completo em pt-BR (default), es e en;
+ * os demais idiomas usam fallback (pt-BR) até tradução dedicada.
+ * Interpolação com `{{param}}`.
  */
 import type { DealStageValue, ActivityTypeValue } from '../types/api';
 

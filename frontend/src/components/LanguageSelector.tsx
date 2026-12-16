@@ -1,7 +1,7 @@
 import { LANGUAGES } from '../i18n/languages';
 import { useI18n } from '../i18n/I18nContext';
 
-/** Seletor dos 20 idiomas do i18n-kit-hub (Dia 0), persistido em `crm_locale`. */
+/** Seletor de idiomas nativo do CRM, persistido em `crm_locale`. */
 export default function LanguageSelector() {
   const { lang, setLanguage, t } = useI18n();
 

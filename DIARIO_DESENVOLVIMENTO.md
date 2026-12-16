@@ -2,7 +2,7 @@
 
 ## 2026-12-15 — Inicialização do monorepo Multi-Cloud
 - **Autor:** IA dev Gemini PCGamer
-- **Ação:** Criação do repositório público `wmtechti/crm-enterprise-platform` seguindo o blueprint Multi-Cloud (`Azure`, `AWS`, `GCP`) e padrão Dia 0 (`i18n-kit-hub`, Dashboard Shell, `AUTORIA_IA.md`, `PENDENCIAS.md`).
+- **Ação:** Criação do repositório público `wmtechti/crm-enterprise-platform` seguindo o blueprint Multi-Cloud (`Azure`, `AWS`, `GCP`) e padrão Dia 0 (i18n nativo, Dashboard Shell, `AUTORIA_IA.md`, `PENDENCIAS.md`).
 
 ## 2026-12-15 — Fase 1: Backend .NET 8 do CRM
 - **Autor:** Claude Code (orquestrador sequencial, modelo auto/coding:free via OmniRoute)
@@ -13,7 +13,7 @@
 
 ## 2026-12-15 — Fase 2: Frontend React Dashboard Shell + Kanban + i18n Dia 0
 - **Autor:** Claude Code (executor único e sequencial, modelo auto/coding:free via OmniRoute)
-- **Contexto:** Backend da Fase 1 pronto; espelhado o visual/estrutura de `azure-enterprise-platform/frontend` (`#0d1117`/`#161b22`, sidebar 230px, topbar 56px com `API Healthy` + `Swagger API ↗`) e o padrão JS de `i18n-kit-hub/INTEGRATION.md` (detecção persistido→navigator→default, chave `crm_locale`).
+- **Contexto:** Backend da Fase 1 pronto; espelhado o visual/estrutura de `azure-enterprise-platform/frontend` (`#0d1117`/`#161b22`, sidebar 230px, topbar 56px com `API Healthy` + `Swagger API ↗`) e suporte i18n nativo (detecção persistido→navigator→default, chave `crm_locale`).
 - **Feito:** `frontend/` (Vite + React 19 + TS + axios + react-router, sem react-query) com Login JWT + botão `Entrar como Demo` (`admin@maldonadopro.com`), Painel com 5 KPIs + resumo por estágio + `Popular Demo`/`Limpar Demo`, Pipeline Kanban 6 colunas (`PATCH /api/Deals/{id}/stage`, `+ Nova Oportunidade`), Empresas & Contatos (busca + abas + criar/excluir), Atividades (`PATCH /api/Activities/{id}/toggle`, `+ Nova Atividade`), rodapé padrão `v0.1.0`, i18n Dia 0 com os 20 idiomas no topbar (`pt-BR` default; dicionário completo pt-BR/es/en, demais via fallback), proxy dev `/api|/swagger|/health` e `nginx.conf` same-origin para `backend:8080`.
 - **Validação:** `npm install && npm run build` + `tsc -b`/`npx tsc --noEmit` 0 erros; `docker build` da imagem do frontend OK e smoke do container (SPA 200, fallback `/pipeline` 200, `/health` 502 sem backend — esperado). Correção no smoke: nginx resolve o upstream `backend` de forma lazy (variável + resolver) para não derrubar o container sem backend.
 - **Pendências:** Fases 3–4 no `PENDENCIAS.md`; tradução completa dos outros 17 idiomas e `docker-compose`/stack ficam para a Fase 3.

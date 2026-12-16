@@ -1,14 +1,7 @@
 /**
- * i18n Dia 0 — catálogo das 20 línguas do `i18n-kit-hub`
- * (`core/languages.json`), copiado para este repo (sem dependência de
- * pacote externo: o build Vite fica autocontido). `pt-BR` é o idioma
- * default DESTE produto, como manda a tarefa da Fase 2 — diverge do
- * default `en` do kit apenas neste app.
- *
- * Integração segue `i18n-kit-hub/INTEGRATION.md` (adapter JS):
- * detecção (persistido → navigator.languages → default) + persistência
- * em `localStorage` com chave própria. O motor de tradução em si fica
- * em `./translations.ts` (dicionário tipado + fallback pt-BR/esp/en).
+ * Catálogo multilíngue nativo do CRM (build Vite autocontido, sem dependência externa).
+ * `pt-BR` é o idioma default deste produto, com detecção (persistido -> navigator -> default)
+ * e persistência em `localStorage` (`crm_locale`).
  */
 export interface LanguageMeta {
   code: string;

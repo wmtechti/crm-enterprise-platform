@@ -149,8 +149,8 @@ export default function ArchitecturePage() {
     {
       title: isPt ? '4. Padrão Dia 0 & Socialização entre IAs' : '4. Day-0 Standards & AI Context',
       desc: isPt
-        ? 'Nasce pronto para 30 idiomas (i18n-kit-hub) e mantém AI_CONTEXT.md, AUTORIA_IA.md e DIARIO_DESENVOLVIMENTO.md para continuidade entre agentes.'
-        : 'Ships with 30-language i18n readiness (i18n-kit-hub) plus AI_CONTEXT.md and development logs for seamless multi-agent handoff.',
+        ? 'Nasce pronto para múltiplos idiomas (i18n nativo) e mantém documentação viva de arquitetura e diário de desenvolvimento.'
+        : 'Ships with native multi-language i18n readiness and living architecture documentation.',
     },
   ];
 
