@@ -295,7 +295,7 @@ export default function ArchitecturePage() {
             <span className="arch-pill">PostgreSQL 16</span>
             <span className="arch-pill">Terraform Multi-Cloud</span>
             <span className="arch-pill">27 xUnit Tests</span>
-            <span className="arch-pill">30 Idiomas (i18n)</span>
+            <span className="arch-pill">PT-BR · EN · ES (i18n)</span>
           </div>
           <h2 className="ws-name" style={{ marginTop: 10 }}>{c.pitchTitle}</h2>
           <p className="arch-lead">{c.pitchBody}</p>
@@ -318,7 +318,7 @@ export default function ArchitecturePage() {
             <rect x="16" y="34" width="185" height="96" rx="10" fill="#0d1117" stroke="#58a6ff" strokeWidth="1.5" />
             <text x="108" y="64" textAnchor="middle" fill="#e6edf3" fontSize="13" fontWeight="700">React 19 SPA</text>
             <text x="108" y="84" textAnchor="middle" fill="#8b949e" fontSize="11">Dashboard Shell + Kanban</text>
-            <text x="108" y="102" textAnchor="middle" fill="#3fb950" fontSize="10.5">i18n 30 idiomas · JWT</text>
+            <text x="108" y="102" textAnchor="middle" fill="#3fb950" fontSize="10.5">i18n PT/EN/ES · JWT</text>
 
             <line x1="201" y1="82" x2="245" y2="82" stroke="#58a6ff" strokeWidth="2" markerEnd="url(#arrow)" />
 

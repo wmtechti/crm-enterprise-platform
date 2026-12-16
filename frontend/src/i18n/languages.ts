@@ -11,26 +11,9 @@ export interface LanguageMeta {
 }
 
 export const LANGUAGES: LanguageMeta[] = [
-  { code: 'en', nativeName: 'English', flag: '🇺🇸', rtl: false },
   { code: 'pt-BR', nativeName: 'Português', flag: '🇧🇷', rtl: false },
-  { code: 'ru', nativeName: 'Русский', flag: '🇷🇺', rtl: false },
-  { code: 'fr', nativeName: 'Français', flag: '🇫🇷', rtl: false },
-  { code: 'de', nativeName: 'Deutsch', flag: '🇩🇪', rtl: false },
+  { code: 'en', nativeName: 'English', flag: '🇺🇸', rtl: false },
   { code: 'es', nativeName: 'Español', flag: '🇪🇸', rtl: false },
-  { code: 'it', nativeName: 'Italiano', flag: '🇮🇹', rtl: false },
-  { code: 'hi', nativeName: 'हिन्दी', flag: '🇮🇳', rtl: false },
-  { code: 'tr', nativeName: 'Türkçe', flag: '🇹🇷', rtl: false },
-  { code: 'pl', nativeName: 'Polski', flag: '🇵🇱', rtl: false },
-  { code: 'id', nativeName: 'Bahasa Indonesia', flag: '🇮🇩', rtl: false },
-  { code: 'ar', nativeName: 'العربية', flag: '🇸🇦', rtl: true },
-  { code: 'uk', nativeName: 'Українська', flag: '🇺🇦', rtl: false },
-  { code: 'nl', nativeName: 'Nederlands', flag: '🇳🇱', rtl: false },
-  { code: 'zh', nativeName: '中文', flag: '🇨🇳', rtl: false },
-  { code: 'ja', nativeName: '日本語', flag: '🇯🇵', rtl: false },
-  { code: 'ko', nativeName: '한국어', flag: '🇰🇷', rtl: false },
-  { code: 'pt-PT', nativeName: 'Português (Portugal)', flag: '🇵🇹', rtl: false },
-  { code: 'sv', nativeName: 'Svenska', flag: '🇸🇪', rtl: false },
-  { code: 'vi', nativeName: 'Tiếng Việt', flag: '🇻🇳', rtl: false },
 ];
 
 export const DEFAULT_LANGUAGE = 'pt-BR';
